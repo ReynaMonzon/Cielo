@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080B16">
+<title>El universo que guarda lo que nunca supe decirte</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section id="gate">
+  <h1>Hay algo que nunca supe cómo contarte.</h1>
+  <form class="file ui" id="pwf" autocomplete="off">
+    <p class="q">¿Cuándo comenzamos a ser oficialmente felices?</p>
+    <p class="hint">El día en que comenzamos a escribir nuestra historia como nosotros.</p>
+    <input id="pw" type="text" inputmode="text" aria-label="Fecha" placeholder="dd/mm/aaaa">
+    <p id="pwmsg" class="msg" role="status"></p>
+    <button class="btn" type="submit">Abrir el expediente</button>
+  </form>
+</section>
+
+<section id="intro" class="ui" role="dialog" aria-label="Introducción">
+  <p class="big">Bienvenido a un pequeño universo que preparé para ti. Hay cosas que me cuesta explicar cuando intento decirlas en voz alta. Por eso decidí guardarlas aquí, entre estrellas, planetas y palabras que llevan mucho tiempo esperando salir.</p>
+  <p>Explora los planetas. Cada uno guarda una parte de mí que quiero compartir contigo.</p>
+  <p class="small">Toca un planeta para descubrir lo que guarda. Arrastra para explorar el universo.</p>
+  <button class="btn" id="intro-ok">Explorar el universo</button>
+</section>
+
+<div id="hud" class="ui hide">
+  <div class="top">
+    <div class="prog" title="Progreso de lectura"><span id="pct">0 %</span><i><b id="bar"></b></i></div>
+    <div class="tools">
+      <button class="ic" id="fx" aria-label="Efectos reducidos" title="Efectos reducidos">✦</button>
+      <button class="ic" id="rs" aria-label="Reiniciar recorrido" title="Reiniciar recorrido">↺</button>
+    </div>
+  </div>
+  <div class="aud">
+    <button class="ic" id="pp" aria-label="Reproducir o pausar">▶</button>
+    <button class="ic" id="mu" aria-label="Silenciar o activar audio">🔊</button>
+    <input id="vol" type="range" min="0" max="1" step="0.05" aria-label="Volumen">
+    <label class="ic pick" title="Probar una canción de este teléfono">♪<input id="pick" type="file" accept="audio/*" hidden></label>
+    <span id="aname"></span>
+  </div>
+  <p id="amsg" class="amsg" role="status"></p>
+  <div class="bot">
+    <button class="btn" id="cont"></button>
+    <nav id="chips" aria-label="Planetas"></nav>
+  </div>
+</div>
+
+<aside id="reader" class="ui" aria-label="Lectura">
+  <header>
+    <div><span id="rk"></span><h2 id="rn"></h2></div>
+    <button class="ic" id="close" aria-label="Volver al universo">✕</button>
+  </header>
+  <div id="wrap">
+    <p id="rd" class="nota"></p>
+    <article id="carta" aria-label="Carta"></article>
+  </div>
+  <footer>
+    <button class="btn" id="prev">‹ Anterior</button>
+    <button class="btn" id="home">Universo</button>
+    <button class="btn" id="next">Siguiente ›</button>
+    <button class="btn gold" id="more">Quiero mostrarte algo más</button>
+  </footer>
+</aside>
+
+<section id="fin" class="ui">
+  <div id="fb" class="hide teamo">TE AMO</div>
+  <div id="ded"><p>Feliz Día del Hombre, mi amor</p><p>Te amo muchísimo, mi bebé</p><p class="sig">Tu Reyna. ❤️</p></div>
+  <div class="fbtn">
+    <button class="btn gold" id="song">Escuchar nuestra canción</button>
+    <button class="btn" id="back">Volver al universo</button>
+    <button class="btn" id="again">Repetir la animación</button>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;padding:2rem;color:#F3EBDD">Esta experiencia necesita JavaScript.</p></noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
